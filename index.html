@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk" data-mode="light" data-sql="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оперативний дашборд — МІВТ / ДМВВТ</title>
+</head>
+<body>
+  <header>
+    <h1>Оперативний дашборд</h1>
+    <p>Міністерство з відновлення, інфраструктури та транспорту України · Департамент морського та внутрішнього водного транспорту</p>
+  </header>
+  <main id="app">
+    <p id="status">Завантаження даних із dashboard-data.json та Supabase…</p>
+  </main>
+  <script id="fallback-dashboard-data" type="application/json">{"ministry": "Міністерство з відновлення, інфраструктури та транспорту України", "department": "Департамент морського та внутрішнього водного транспорту", "sar": {"distress24h": 0, "distressYtd": 25, "ops24h": 0, "opsYtd": 254, "rescued24h": 0, "rescuedYtd": 5, "escort24h": 0, "escortYtd": 0, "safety24h": 4, "safetyYtd": 7, "unitsOnDuty": 14, "unitsTotal": 18}, "vesselsSummary": {"total": 114, "isscIssued": 108}}</script>
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('./dashboard-data.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('status').textContent =
+            'Актуальна дата: ' + (data.reference_date || '—') +
+            ' · Судна: ' + ((data.vesselsSummary && data.vesselsSummary.total) || 0);
+        }
+      } catch (e) {
+        document.getElementById('status').textContent = 'Використано резервні дані.';
+      }
+    })();
+  </script>
+</body>
+</html>

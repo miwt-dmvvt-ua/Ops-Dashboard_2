@@ -1,0 +1,37 @@
+{
+  "ministry": "Міністерство з відновлення, інфраструктури та транспорту України",
+  "department": "Департамент морського та внутрішнього водного транспорту",
+  "sar": {
+    "distress24h": 0,
+    "distressYtd": 25,
+    "ops24h": 0,
+    "opsYtd": 254,
+    "rescued24h": 0,
+    "rescuedYtd": 5,
+    "escort24h": 0,
+    "escortYtd": 0,
+    "safety24h": 4,
+    "safetyYtd": 7,
+    "unitsOnDuty": 14,
+    "unitsTotal": 18
+  },
+  "vesselsSummary": {
+    "total": 114,
+    "isscIssued": 108
+  },
+  "reference_date": "2026-12-16",
+  "operatingPorts": [],
+  "channels": [],
+  "allPortsRegistry": [],
+  "portFacilities": [],
+  "sarUnits": [],
+  "sarKpiDetails": {},
+  "vesselBreakdown": [],
+  "portCargoStats": [],
+  "vesselCallsByPort": [],
+  "corridorStats": [],
+  "canalQueues": [],
+  "attacksLatest": null,
+  "attacksRecent": [],
+  "ampuIncidents": []
+}
